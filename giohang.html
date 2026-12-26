@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng & Thanh Toán - Rainy Lego</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Ubuntu:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+      .card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .product-img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+      }
+      .payment-option {
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .payment-option:hover {
+        border-color: #dc3545 !important;
+        background-color: #fff8f8;
+      }
+      .payment-option input[type="radio"]:checked + label {
+        color: #dc3545;
+        font-weight: 600;
+      }
+    </style>
+</head>
+<body class="bg-light">
+
+<!-- Thanh điều hướng (Navbar) -->
+<nav class="navbar navbar-expand-lg bg-danger navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="Hình ảnh/Logo.png" alt="Logo" height="50" class="d-inline-block align-text-top">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Chuyển đổi thanh điều hướng">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Trang chủ</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Sản phẩm
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Lego Robot</a></li>
+            <li><a class="dropdown-item" href="#">Lego City</a></li>
+            <li><a class="dropdown-item" href="#">Lego Ninjago</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Lego Xe hơi</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Khuyến mãi</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <a href="giohang.html" class="btn btn-outline-light btn-sm text-nowrap rounded-pill px-3 active">
+          <i class="bi bi-cart-fill me-1"></i> Giỏ hàng <span class="badge bg-warning text-dark rounded-pill ms-1" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Nội dung Giỏ Hàng & Thanh Toán -->
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-danger m-0 d-flex align-items-center gap-2">
+      <i class="bi bi-cart3"></i> Giỏ hàng của bạn
+    </h2>
+    <a href="index.html" class="btn btn-outline-danger rounded-pill btn-sm">
+      <i class="bi bi-arrow-left me-1"></i> Tiếp tục mua hàng
+    </a>
+  </div>
+
+  <form action="#" method="POST">
+    <div class="row g-4">
+      
+      <!-- Cột trái: Danh sách sản phẩm, Thông tin nhận hàng & Phương thức thanh toán -->
+      <div class="col-lg-8">
+        
+        <!-- Khối 1: Danh sách sản phẩm -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+            <span id="cart-item-count" class="fw-bold text-muted">Sản phẩm đã chọn (0)</span>
+            <button type="button" data-cart-clear class="btn btn-link text-danger text-decoration-none p-0 btn-sm fw-semibold">
+              <i class="bi bi-trash3 me-1"></i> Xóa tất cả
+            </button>
+          </div>
+
+          <div id="cart-items" class="d-flex flex-column gap-3"></div>
+        </div>
+
+        <!-- Khối 2: Thông tin giao hàng -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+          <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-geo-alt text-danger"></i> Thông tin giao hàng
+          </h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Họ và tên</label>
+              <input type="text" class="form-control" placeholder="Nhập họ và tên người nhận" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Số điện thoại</label>
+              <input type="tel" class="form-control" placeholder="Nhập số điện thoại" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Địa chỉ nhận hàng</label>
+              <input type="text" class="form-control" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Ghi chú đơn hàng (Tùy chọn)</label>
+              <textarea class="form-control" rows="2" placeholder="Ghi chú về thời gian giao hàng hoặc chỉ dẫn địa điểm..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khối 3: Phương thức thanh toán -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-credit-card-2-front text-danger"></i> Chọn phương thức thanh toán
+          </h5>
+
+          <div class="d-flex flex-column gap-3">
+            
+            <div class="border rounded-3 p-3 payment-option">
+              <div class="form-check d-flex align-items-center gap-3 m-0">
+                <input class="form-check-input mt-0" type="radio" name="paymentMethod" id="paymentCOD" value="COD" checked>
+                <label class="form-check-label w-100 d-flex justify-content-between align-items-center" for="paymentCOD">
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-cash-stack fs-4 text-success"></i>
+                    <span>Thanh toán khi nhận hàng (COD)</span>
+                  </span>
+                  <span class="badge bg-light text-muted border">Miễn phí</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="border rounded-3 p-3 payment-option">
+              <div class="form-check d-flex align-items-center gap-3 m-0">
+                <input class="form-check-input mt-0" type="radio" name="paymentMethod" id="paymentBank" value="BANK">
+                <label class="form-check-label w-100 d-flex justify-content-between align-items-center" for="paymentBank">
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-bank fs-4 text-primary"></i>
+                    <span>Chuyển khoản Ngân hàng (QR Code)</span>
+                  </span>
+                  <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Nhanh chóng</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="border rounded-3 p-3 payment-option">
+              <div class="form-check d-flex align-items-center gap-3 m-0">
+                <input class="form-check-input mt-0" type="radio" name="paymentMethod" id="paymentMomo" value="MOMO">
+                <label class="form-check-label w-100 d-flex justify-content-between align-items-center" for="paymentMomo">
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-wallet2 fs-4 text-danger"></i>
+                    <span>Ví điện tử MoMo</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="border rounded-3 p-3 payment-option">
+              <div class="form-check d-flex align-items-center gap-3 m-0">
+                <input class="form-check-input mt-0" type="radio" name="paymentMethod" id="paymentCard" value="CARD">
+                <label class="form-check-label w-100 d-flex justify-content-between align-items-center" for="paymentCard">
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-credit-card fs-4 text-info"></i>
+                    <span>Thẻ ATM Nội địa / VISA / Mastercard</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cột phải: Mã giảm giá, Tóm tắt đơn hàng & Nút Xác nhận -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 90px;">
+          
+          <!-- Nhập mã giảm giá -->
+          <div class="mb-4">
+            <label class="form-label small text-muted fw-semibold">Mã giảm giá / Mã quà tặng</label>
+            <div class="input-group">
+              <input type="text" class="form-control text-uppercase" placeholder="Nhập mã">
+              <button class="btn btn-outline-danger" type="button">Áp dụng</button>
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-dark border-bottom pb-3 mb-3">Tóm tắt đơn hàng</h5>
+          
+          <div class="d-flex justify-content-between mb-2 text-secondary">
+            <span id="cart-subtotal-description">Tạm tính (0 sản phẩm):</span>
+            <span id="cart-subtotal" class="fw-semibold text-dark">0đ</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3 text-secondary">
+            <span>Phí vận chuyển:</span>
+            <span class="text-success fw-semibold">Miễn phí</span>
+          </div>
+
+          <hr class="my-3">
+
+          <div class="d-flex justify-content-between mb-4 align-items-center">
+            <span class="fw-bold fs-5 text-dark">Tổng tiền:</span>
+            <span id="cart-total" class="fw-bold fs-4 text-danger">0đ</span>
+          </div>
+
+          <button type="submit" class="btn btn-danger w-100 py-3 rounded-3 fw-bold fs-6 shadow-sm mb-3">
+            XÁC NHẬN ĐẶT HÀNG
+          </button>
+
+          <div class="p-3 bg-light rounded-3">
+            <div class="d-flex align-items-center gap-2 text-success small fw-semibold mb-1">
+              <i class="bi bi-shield-check fs-5"></i> Cam kết bảo mật & an toàn
+            </div>
+            <p class="text-muted extra-small m-0" style="font-size: 0.8rem;">
+              Đổi trả miễn phí trong 7 ngày nếu sản phẩm có lỗi từ nhà sản xuất.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

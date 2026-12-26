@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainy Lego</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Ubuntu:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg bg-danger navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <img src="Hình ảnh/Logo.png" alt="Logo" height="50" class="d-inline-block align-text-top">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+<style>
+  /* Hiệu ứng phóng nhẹ và đổ bóng khi hover card */
+  .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
+    border-color: #dc3545 !important;
+  }
+
+  /* Phóng to nhẹ hình ảnh sản phẩm khi hover */
+  .card-img-top {
+    transition: transform 0.3s ease;
+  }
+  
+  .card:hover .card-img-top {
+    transform: scale(1.05);
+  }
+
+  /* Hiệu ứng nổi bật cho nút trái tim / xem chi tiết */
+  .card .btn-outline-danger {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .card:hover .btn-outline-danger {
+    background-color: #dc3545;
+    color: #fff;
+  }
+</style>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Trang chủ</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Sản phẩm
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Lego Robot</a></li>
+            <li><a class="dropdown-item" href="#">Lego City</a></li>
+            <li><a class="dropdown-item" href="#">Lego Ninjago</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Lego Xe hơi</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Khuyến mãi</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <form class="d-flex align-items-center" role="search">
+          <input class="form-control form-control-sm me-2" type="search" placeholder="Tìm kiếm" aria-label="Search" style="max-width: 180px;"/>
+          <button class="btn btn-outline-light btn-sm text-nowrap" type="submit">Tìm kiếm</button>
+        </form>
+
+        <a href="giohang.html" class="btn btn-outline-light btn-sm text-nowrap rounded-pill px-3 ms-1 position-relative">
+          <i class="bi bi-cart-fill me-1"></i> Giỏ hàng <span class="badge bg-warning text-dark rounded-pill ms-1" data-cart-count>0</span>
+        </a>
+
+        <button type="button" class="btn btn-warning btn-sm text-nowrap fw-bold rounded-pill px-3 ms-2" data-bs-toggle="modal" data-bs-target="#authModal">
+          <i class="bi bi-person-circle me-1"></i> Đăng nhập / Đăng ký
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      
+      <div class="modal-header border-0 pb-0 flex-column align-items-stretch">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="modal-title fw-bold text-danger d-flex align-items-center gap-2" id="authModalLabel">
+            <img src="Hình ảnh/Logo.png" alt="Logo" height="30"> Rainy Lego
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <ul class="nav nav-tabs nav-justified border-bottom-0" id="authTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold text-danger" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-tab-pane" type="button" role="tab">
+              Đăng nhập
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold text-danger" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-tab-pane" type="button" role="tab">
+              Đăng ký
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="tab-content" id="authTabContent">
+          
+          <div class="tab-pane fade show active" id="login-tab-pane" role="tabpanel">
+            <form>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Email hoặc Số điện thoại</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                  <input type="text" class="form-control" placeholder="Nhập email hoặc SĐT" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="rememberMe">
+                  <label class="form-check-label small" for="rememberMe">Ghi nhớ đăng nhập</label>
+                </div>
+                <a href="#" class="text-danger small text-decoration-none fw-semibold">Quên mật khẩu?</a>
+              </div>
+              <button type="submit" class="btn btn-danger w-100 fw-bold py-2 rounded-3 mb-3">ĐĂNG NHẬP</button>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="register-tab-pane" role="tabpanel">
+            <form>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Họ và tên</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" placeholder="Nhập họ và tên" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Số điện thoại</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                  <input type="tel" class="form-control" placeholder="Nhập số điện thoại" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Địa chỉ Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" placeholder="name@example.com" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-shield-lock"></i></span>
+                  <input type="password" class="form-control" placeholder="Tạo mật khẩu" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-shield-check"></i></span>
+                  <input type="password" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                </div>
+              </div>
+              <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="terms" required>
+                <label class="form-check-label small" for="terms">
+                  Tôi đồng ý với <a href="#" class="text-danger text-decoration-none">Điều khoản & Chính sách</a>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-danger w-100 fw-bold py-2 rounded-3">ĐĂNG KÝ TÀI KHOẢN</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="Hình ảnh/banner.png" class="d-block w-100" alt="Banner 1">
+    </div>
+    <div class="carousel-item">
+      <img src="Hình ảnh/banner_3.png" class="d-block w-100" alt="Banner 3">
+    </div>
+    <div class="carousel-item">
+      <img src="Hình ảnh/banner_4.png" class="d-block w-100" alt="Banner 4">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Trước</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Sau</span>
+  </button>
+</div>
+
+<div class="container-fluid px-4 my-4">
+  <div class="row g-4">
+    
+    <div class="col-lg-3 col-md-4">
+      <div class="card border-0 shadow-sm p-3 rounded-4 sticky-top" style="top: 80px;">
+        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+          <h5 class="fw-bold text-danger m-0">Danh mục</h5>
+          <i class="bi bi-caret-down-fill text-danger fs-6"></i>
+        </div>
+
+        <div class="pe-2" style="max-height: 320px; overflow-y: auto;">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Siêu Anh Hùng</a>
+              <div class="text-secondary small d-flex align-items-center gap-2">
+                <span>(173)</span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Kẹo Đồ Chơi</a>
+              <div class="text-secondary small me-4">
+                <span>(7)</span>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Đồ Chơi Lắp Ghép</a>
+              <div class="text-secondary small d-flex align-items-center gap-2">
+                <span>(506)</span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Đồ Chơi Sáng Tạo</a>
+              <div class="text-secondary small d-flex align-items-center gap-2">
+                <span>(233)</span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Đồ Thời Trang</a>
+              <div class="text-secondary small d-flex align-items-center gap-2">
+                <span>(195)</span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+              <a href="#" class="text-decoration-none text-dark">Thế Giới Động Vật</a>
+              <div class="text-secondary small d-flex align-items-center gap-2">
+                <span>(168)</span>
+                <i class="bi bi-chevron-right text-muted"></i>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+          <h5 class="fw-bold text-danger m-0">Giá</h5>
+          <i class="bi bi-caret-down-fill text-danger fs-6"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-9 col-md-8">
+      <div id="product" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+        <div class="col-12 text-center text-muted py-5">Đang tải sản phẩm...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="text-white py-5" style="background-color: #e30613;">
+  <div class="container py-4">
+    <div class="mb-5 pb-4">
+      <h2 class="display-5 fw-bold mb-3" style="font-family: 'Ubuntu', sans-serif;">SẴN SÀNG XÂY DỰNG NIỀM VUI?</h2>
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="#" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-pill shadow-sm">
+          Xem sản phẩm ngay <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+        <a href="#" class="btn btn-outline-light px-4 py-2 rounded-pill fw-bold">
+          Tư vấn chọn quà
+        </a>
+      </div>
+    </div>
+
+    <hr class="my-5 border-white opacity-25">
+
+    <div class="row g-4 fs-6">
+      <div class="col-lg-4 col-md-12 pe-lg-5">
+        <div class="d-flex align-items-center gap-2 fw-bold fs-3 mb-2">
+          <img src="Hình ảnh/Logo.png" alt="Rainy Lego" height="40" class="bg-white rounded-3 p-1">
+          <span>Rainy Lego</span>
+        </div>
+        <p class="text-white-50 small mb-3">Mảnh ghép cho ngày mưa – Sáng tạo niềm vui mọi lúc!</p>
+
+        <div class="d-flex gap-2 mb-4">
+          <a href="#" class="btn btn-sm btn-light rounded-circle text-danger"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-light rounded-circle text-danger"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="btn btn-sm btn-light rounded-circle text-danger"><i class="bi bi-tiktok"></i></a>
+        </div>
+
+        <p class="small fw-bold mb-2">Đăng ký nhận thông tin khuyến mãi</p>
+        <form class="d-flex">
+          <input type="email" class="form-control rounded-start-pill border-0 px-3" placeholder="Nhập email của bạn...">
+          <button class="btn btn-warning text-dark fw-bold rounded-end-pill px-4" type="submit">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="text-uppercase text-warning fw-bold mb-3">Sản phẩm</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 opacity-75">
+          <li><a href="#" class="text-white text-decoration-none">LEGO City</a></li>
+          <li><a href="#" class="text-white text-decoration-none">LEGO Ninjago</a></li>
+          <li><a href="#" class="text-white text-decoration-none">LEGO Technic</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Đồ chơi lắp ghép</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Đồ chơi sáng tạo</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Khuyến mãi hot</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-3 col-6">
+        <h6 class="text-uppercase text-warning fw-bold mb-3">Hỗ trợ khách hàng</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 opacity-75">
+          <li><a href="#" class="text-white text-decoration-none">Hướng dẫn mua hàng</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Chính sách đổi trả</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Phương thức thanh toán</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Tra cứu đơn hàng</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Chính sách bảo hành</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12">
+        <h6 class="text-uppercase text-warning fw-bold mb-3">Về Rainy Lego</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 opacity-75">
+          <li><a href="#" class="text-white text-decoration-none">Giới thiệu thương hiệu</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Hệ thống cửa hàng</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Tuyển dụng</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Điều khoản dịch vụ</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<button id="chatbot-toggle" type="button"
+        class="btn btn-danger rounded-circle position-fixed bottom-0 end-0 m-4 fs-4"
+        aria-label="Mở chatbot" aria-expanded="false"
+        style="width:54px;height:54px;z-index:1081">
+  <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+</button>
+
+<section id="chatbot-panel" class="card position-fixed end-0 shadow d-none"
+         aria-label="Rainy Lego Chatbot"
+         style="bottom:88px;right:24px;width:min(340px, calc(100vw - 24px));height:min(480px, calc(100vh - 110px));z-index:1080">
+  <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+    <div><b>Rainy Lego Chatbot</b><br><small id="chatbot-status">Đang tải...</small></div>
+    <button id="chatbot-close" type="button" class="btn-close btn-close-white"
+            aria-label="Đóng chatbot"></button>
+  </div>
+
+  <div id="chatbot-messages" class="card-body overflow-auto d-flex flex-column gap-2 small"></div>
+
+  <div class="px-2 pb-1 d-flex flex-wrap gap-1">
+    <button type="button" class="chatbot-chip btn btn-sm btn-outline-danger rounded-pill">Danh mục?</button>
+    <button type="button" class="chatbot-chip btn btn-sm btn-outline-danger rounded-pill">Rẻ nhất?</button>
+    <button type="button" class="chatbot-chip btn btn-sm btn-outline-danger rounded-pill">Điện thoại tốt</button>
+    <button type="button" class="chatbot-chip btn btn-sm btn-outline-danger rounded-pill">Đánh giá cao</button>
+  </div>
+
+  <form id="chatbot-form" class="card-footer input-group">
+    <input id="chatbot-input" class="form-control" placeholder="Hỏi về sản phẩm..."
+           autocomplete="off" aria-label="Câu hỏi về sản phẩm">
+    <button id="chatbot-send" class="btn btn-danger" type="submit" disabled aria-label="Gửi">
+      <i class="bi bi-send-fill" aria-hidden="true"></i>
+    </button>
+  </form>
+</section>
+
+<style>
+  #chatbot-panel:hover {
+    transform: none;
+    box-shadow: var(--bs-box-shadow) !important;
+  }
+
+  @media (max-width: 576px) {
+    #chatbot-toggle {
+      margin: 1rem !important;
+    }
+
+    #chatbot-panel {
+      right: 12px !important;
+      bottom: 76px !important;
+      height: min(480px, calc(100dvh - 100px)) !important;
+    }
+  }
+</style>
+
+<script src="cart.js"></script>
+<script src="main.js"></script>
+<script src="chatbot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
